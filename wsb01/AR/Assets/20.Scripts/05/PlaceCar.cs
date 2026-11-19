@@ -1,22 +1,23 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Timeline;
 using UnityEngine.XR.ARFoundation;
-using
-
 using UnityEngine.XR.ARSubsystems;
 
 public class PlaceCar : MonoBehaviour
 {
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public GameObject marker;
+
+    private ARRaycastManager arRayManager;
+
+    private List<ARRaycastHit> hits = new List<ARRaycastHit>();
+
     void Start()
     {
         arRayManager = GetComponent<ARRaycastManager>();
+
         marker.SetActive(false);
     }
 
-    // Update is called once per frame
     void Update()
     {
         DetectGround();
@@ -24,12 +25,28 @@ public class PlaceCar : MonoBehaviour
 
     void DetectGround()
     {
-        Vector2 screenCenter = new Vector2(Screen.width / 2, Screen.height / 2);
+        // 화면 중앙 좌표
+        Vector2 screenCenter = new Vector2(
+            Screen.width / 2,
+            Screen.height / 2
+        );
 
-        List<ARRaycastHit> hits = new List<ARRaycastHit>();
-        if (ARRayManager.Raycast(screenCenter, hits, TrackableType.Planes))
+        // Plane 감지
+        if (arRayManager.Raycast(
+            screenCenter,
+            hits,
+            TrackableType.PlaneWithinPolygon))
         {
 
+            Pose hitPose = hits[0].pose;
+
+            marker.SetActive(true);
+            marker.transform.position = hitPose.position;
+            marker.transform.rotation = hitPose.rotation;
+        }
+        else
+        {
+            marker.SetActive(false);
         }
     }
 }
