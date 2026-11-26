@@ -1,10 +1,10 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "LineSettings", menuName = "Create Line Settings", order = 0)]
-public class LineSettings : ScriptableObject 
+public class LineSettings : ScriptableObject
 {
     public string lineTagName = "Line";
-    
+
     public Color startColor = Color.white;
 
     public Color endColor = Color.white;
@@ -28,7 +28,7 @@ public class LineSettings : ScriptableObject
     public bool allowSimplification = false;
 
     public float tolerance = 0.001f;
-    
+
     public float applySimplifyAfterPoints = 20.0f;
 
     public bool allowMultiTouch = true;
